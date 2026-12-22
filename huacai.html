@@ -6,7 +6,7 @@
 <title>画材退休事务所 · 校园文创 6+1 盲盒 IP — 项建卓作品集</title>
 <meta name="description" content="《画材退休事务所》校园文创毛绒挂件盲盒 IP 全案：6+1 退休员工角色档案、线稿与辅助图形、标志色彩系统、退休身份卡、角色海报、代班书签、档案盲盒刀版与校园场景延展。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239e2b25'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23f2ead9'%3E汉%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222c">
 <style>
 .archive-wrap{margin-top:28px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 22px}
 .archive-tbl{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;min-width:640px}
@@ -17,6 +17,24 @@
 .archive-tbl .nm{font-weight:600;white-space:nowrap}
 .archive-tbl .tag-sec{display:inline-block;margin-left:6px;padding:1px 6px;font-size:11px;color:var(--cinnabar);border:1px solid rgba(158,43,37,.45);border-radius:2px}
 .archive-tbl .post{color:#2b4c8c;font-weight:500;white-space:nowrap}
+.archive-tbl .age{white-space:nowrap}
+@media(max-width:768px){
+  .archive-wrap{padding:0;background:transparent;border:none;overflow:visible}
+  .archive-tbl{min-width:0;display:block}
+  .archive-tbl thead{display:none}
+  .archive-tbl tbody{display:grid;gap:12px}
+  .archive-tbl tr{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cinnabar);border-radius:6px;padding:13px 14px}
+  .archive-tbl td{padding:0;border:none;font-size:13.5px}
+  .archive-tbl td.no{grid-column:1;font-size:14px}
+  .archive-tbl td.nm{grid-column:2;font-size:15px}
+  .archive-tbl td.age{grid-column:3;font-size:12px;color:var(--ink-2)}
+  .archive-tbl td.injury{grid-column:1/-1;color:var(--ink-2);padding-top:4px;border-top:1px dashed rgba(32,29,24,.10)}
+  .archive-tbl td.injury::before{content:"伤情：";color:var(--cinnabar);font-weight:600}
+  .archive-tbl td.remark{grid-column:1/-1;color:var(--ink)}
+  .archive-tbl td.remark::before{content:"评语：";color:var(--gold);font-weight:600}
+  .archive-tbl td.post{grid-column:1/-1;font-size:12.5px;padding-top:2px}
+  .archive-tbl td.post::before{content:"再就业岗位 · ";color:var(--ink-2);font-weight:400}
+}
 </style>
 </head>
 <body data-page="huacai">
@@ -105,13 +123,13 @@
           <tr><th>NO.</th><th>角色</th><th>工龄</th><th>伤情档案</th><th>退休评语</th><th>再就业岗位</th></tr>
         </thead>
         <tbody>
-          <tr><td class="no">001</td><td class="nm">铅笔头</td><td>4 年</td><td>笔身不足三分之一，木衣磕碰</td><td>画过四年线稿，削到最后也没缺席</td><td class="post">书包巡查员</td></tr>
-          <tr><td class="no">002</td><td class="nm">钛白</td><td>2 年</td><td>瓶口结块，软管多处折痕见底</td><td>补过无数高光，把自己染成调色录</td><td class="post">色彩校对员</td></tr>
-          <tr><td class="no">003</td><td class="nm">断刀</td><td>3 年</td><td>刀片崩口，推钮松动划痕累累</td><td>裁过最后一张纸，每道直线算工龄</td><td class="post">工具箱管理员</td></tr>
-          <tr><td class="no">004</td><td class="nm">调色板</td><td>5 年</td><td>盘面染色严重，色槽串味磨损</td><td>洗不掉的颜料层，比空白更有分量</td><td class="post">配色顾问</td></tr>
-          <tr><td class="no">005</td><td class="nm">炸毛</td><td>3 年</td><td>笔毛分叉失形，笔杆掉漆沾色</td><td>每根炸开的笔毛，都参加过一次赶稿</td><td class="post">肌理体验员</td></tr>
-          <tr><td class="no">006</td><td class="nm">樱花橡皮</td><td>1 年</td><td>四角磨圆发旧，越擦越小</td><td>替草稿收过无数尾，磨损皆来自重画</td><td class="post">草稿保密员</td></tr>
-          <tr><td class="no">007</td><td class="nm">炭笔头<span class="tag-sec">隐藏 1/72</span></td><td>6 年</td><td>炭芯磨短，外壳染黑积灰</td><td>夜班返聘隐藏款，轮廓最黑处交给他</td><td class="post">夜班轮廓师</td></tr>
+          <tr><td class="no">001</td><td class="nm">铅笔头</td><td class="age">4 年</td><td class="injury">笔身不足三分之一，木衣磕碰</td><td class="remark">画过四年线稿，削到最后也没缺席</td><td class="post">书包巡查员</td></tr>
+          <tr><td class="no">002</td><td class="nm">钛白</td><td class="age">2 年</td><td class="injury">瓶口结块，软管多处折痕见底</td><td class="remark">补过无数高光，把自己染成调色录</td><td class="post">色彩校对员</td></tr>
+          <tr><td class="no">003</td><td class="nm">断刀</td><td class="age">3 年</td><td class="injury">刀片崩口，推钮松动划痕累累</td><td class="remark">裁过最后一张纸，每道直线算工龄</td><td class="post">工具箱管理员</td></tr>
+          <tr><td class="no">004</td><td class="nm">调色板</td><td class="age">5 年</td><td class="injury">盘面染色严重，色槽串味磨损</td><td class="remark">洗不掉的颜料层，比空白更有分量</td><td class="post">配色顾问</td></tr>
+          <tr><td class="no">005</td><td class="nm">炸毛</td><td class="age">3 年</td><td class="injury">笔毛分叉失形，笔杆掉漆沾色</td><td class="remark">每根炸开的笔毛，都参加过一次赶稿</td><td class="post">肌理体验员</td></tr>
+          <tr><td class="no">006</td><td class="nm">樱花橡皮</td><td class="age">1 年</td><td class="injury">四角磨圆发旧，越擦越小</td><td class="remark">替草稿收过无数尾，磨损皆来自重画</td><td class="post">草稿保密员</td></tr>
+          <tr><td class="no">007</td><td class="nm">炭笔头<span class="tag-sec">隐藏 1/72</span></td><td class="age">6 年</td><td class="injury">炭芯磨短，外壳染黑积灰</td><td class="remark">夜班返聘隐藏款，轮廓最黑处交给他</td><td class="post">夜班轮廓师</td></tr>
         </tbody>
       </table>
     </div>
@@ -290,6 +308,6 @@
 </footer>
 
 <button class="back-top" aria-label="返回顶部">↑</button>
-<script src="assets/js/main.js?v=20261222b"></script>
+<script src="assets/js/main.js?v=20261222c"></script>
 </body>
 </html>
