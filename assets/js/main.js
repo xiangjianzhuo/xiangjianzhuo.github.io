@@ -239,4 +239,233 @@
       if (a.getAttribute("data-slug") === slug) { a.classList.add("current"); }
     });
   }
+
+  /* ---------- 交互式横版长卷展卷器（山海纪） ---------- */
+  document.querySelectorAll("[data-scroll-stage]").forEach(function (stage) {
+    var vp = stage.querySelector(".scroll-viewport");
+    var mini = stage.querySelector(".scroll-minimap");
+    var lens = stage.querySelector(".scroll-lens");
+    var pctEl = stage.querySelector(".scroll-pct");
+    var btnL = stage.querySelector("[data-sc-left]");
+    var btnR = stage.querySelector("[data-sc-right]");
+    var btnPlay = stage.querySelector("[data-sc-play]");
+    var btnReset = stage.querySelector("[data-sc-reset]");
+    if (!vp) { return; }
+
+    var rafId = null;
+    var playing = false;
+    var lastTs = 0;
+
+    var syncMini = function () {
+      var maxS = Math.max(1, vp.scrollWidth - vp.clientWidth);
+      var ratio = vp.scrollLeft / maxS;
+      if (lens && vp.scrollWidth > 0) {
+        var lw = Math.max(8, (vp.clientWidth / vp.scrollWidth) * 100);
+        lens.style.width = lw + "%";
+        lens.style.left = (ratio * (100 - lw)) + "%";
+      }
+      if (pctEl) { pctEl.textContent = Math.round(ratio * 100) + "%"; }
+    };
+
+    var stopPlay = function () {
+      playing = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (btnPlay) { btnPlay.classList.remove("active"); btnPlay.textContent = "自动展卷"; }
+    };
+
+    var stepPlay = function (ts) {
+      if (!playing) { return; }
+      if (!lastTs) { lastTs = ts; }
+      var dt = Math.min(50, ts - lastTs);
+      lastTs = ts;
+      var maxS = vp.scrollWidth - vp.clientWidth;
+      if (vp.scrollLeft >= maxS - 1) { stopPlay(); return; }
+      vp.scrollLeft += (dt * 0.065);
+      syncMini();
+      rafId = requestAnimationFrame(stepPlay);
+    };
+
+    var togglePlay = function () {
+      if (playing) { stopPlay(); return; }
+      var maxS = vp.scrollWidth - vp.clientWidth;
+      if (vp.scrollLeft >= maxS - 2) { vp.scrollLeft = 0; }
+      playing = true; lastTs = 0;
+      if (btnPlay) { btnPlay.classList.add("active"); btnPlay.textContent = "暂停展卷"; }
+      rafId = requestAnimationFrame(stepPlay);
+    };
+
+    vp.addEventListener("scroll", syncMini, { passive: true });
+    window.addEventListener("resize", syncMini);
+    vp.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", syncMini); });
+    syncMini();
+
+    /* 鼠标左键拖拽 */
+    var isDown = false, startX = 0, startL = 0;
+    vp.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) { return; }
+      stopPlay();
+      isDown = true; startX = e.clientX; startL = vp.scrollLeft;
+      vp.classList.add("dragging");
+      e.preventDefault();
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!isDown) { return; }
+      vp.scrollLeft = startL - (e.clientX - startX) * 1.15;
+    });
+    window.addEventListener("mouseup", function () {
+      if (!isDown) { return; }
+      isDown = false; vp.classList.remove("dragging");
+    });
+
+    /* 滚轮横向展开：未到尽头时转为横移，到边缘自动放行竖滚 */
+    vp.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) { stopPlay(); return; }
+      var maxS = vp.scrollWidth - vp.clientWidth;
+      var atStart = vp.scrollLeft <= 0 && e.deltaY < 0;
+      var atEnd = vp.scrollLeft >= maxS - 1 && e.deltaY > 0;
+      if (!atStart && !atEnd) {
+        stopPlay();
+        vp.scrollLeft += e.deltaY * 1.1;
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    /* 底部缩略图点击/拖动定位 */
+    if (mini) {
+      var miniDown = false;
+      var jumpMini = function (clientX) {
+        var rc = mini.getBoundingClientRect();
+        var r = Math.max(0, Math.min(1, (clientX - rc.left) / rc.width));
+        var maxS = Math.max(0, vp.scrollWidth - vp.clientWidth);
+        vp.scrollLeft = r * maxS;
+        syncMini();
+      };
+      mini.addEventListener("mousedown", function (e) { stopPlay(); miniDown = true; jumpMini(e.clientX); });
+      window.addEventListener("mousemove", function (e) { if (miniDown) { jumpMini(e.clientX); } });
+      window.addEventListener("mouseup", function () { miniDown = false; });
+      mini.addEventListener("touchstart", function (e) {
+        stopPlay();
+        if (e.touches && e.touches[0]) { jumpMini(e.touches[0].clientX); }
+      }, { passive: true });
+    }
+
+    if (btnL) {
+      btnL.addEventListener("click", function () {
+        stopPlay();
+        vp.scrollBy({ left: -Math.round(vp.clientWidth * 0.72), behavior: "smooth" });
+      });
+    }
+    if (btnR) {
+      btnR.addEventListener("click", function () {
+        stopPlay();
+        vp.scrollBy({ left: Math.round(vp.clientWidth * 0.72), behavior: "smooth" });
+      });
+    }
+    if (btnPlay) { btnPlay.addEventListener("click", togglePlay); }
+    if (btnReset) {
+      btnReset.addEventListener("click", function () {
+        stopPlay();
+        vp.scrollTo({ left: 0, behavior: "smooth" });
+      });
+    }
+  });
+
+  /* ---------- 横向角色卷轴轨道（家宅六神） ---------- */
+  document.querySelectorAll("[data-hrail]").forEach(function (wrap) {
+    var track = wrap.querySelector(".hrail-track");
+    var cards = [].slice.call(wrap.querySelectorAll(".hrail-card"));
+    var tabs = [].slice.call(wrap.querySelectorAll(".hrail-tab"));
+    var prev = wrap.querySelector("[data-hr-prev]");
+    var next = wrap.querySelector("[data-hr-next]");
+    var countEl = wrap.querySelector(".hrail-count");
+    if (!track || !cards.length) { return; }
+
+    var cur = 0;
+    var setActive = function (idx) {
+      cur = Math.max(0, Math.min(cards.length - 1, idx));
+      tabs.forEach(function (t, i) { t.classList.toggle("on", i === cur); });
+      if (countEl) { countEl.textContent = (cur + 1) + " / " + cards.length; }
+    };
+    var goTo = function (idx) {
+      idx = Math.max(0, Math.min(cards.length - 1, idx));
+      var c = cards[idx];
+      var left = c.offsetLeft - Math.max(0, (track.clientWidth - c.clientWidth) / 2);
+      track.scrollTo({ left: left, behavior: "smooth" });
+      setActive(idx);
+    };
+
+    tabs.forEach(function (t, i) { t.addEventListener("click", function () { goTo(i); }); });
+    if (prev) { prev.addEventListener("click", function () { goTo(cur - 1); }); }
+    if (next) { next.addEventListener("click", function () { goTo(cur + 1); }); }
+
+    /* 滚动结束同步高亮对应角色标签 */
+    var sTimer = null;
+    track.addEventListener("scroll", function () {
+      if (sTimer) { clearTimeout(sTimer); }
+      sTimer = setTimeout(function () {
+        var mid = track.scrollLeft + track.clientWidth / 2;
+        var best = 0, bestD = 1e9;
+        cards.forEach(function (c, i) {
+          var cm = c.offsetLeft + c.clientWidth / 2;
+          var d = Math.abs(cm - mid);
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        setActive(best);
+      }, 60);
+    }, { passive: true });
+
+    /* 鼠标拖拽滑动（区分点击放大 vs 拖动） */
+    var md = false, sx = 0, sl = 0, moved = false;
+    track.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) { return; }
+      md = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+      track.classList.add("dragging");
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!md) { return; }
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 6) { moved = true; }
+      track.scrollLeft = sl - dx * 1.1;
+    });
+    window.addEventListener("mouseup", function () {
+      if (!md) { return; }
+      md = false; track.classList.remove("dragging");
+      if (moved) {
+        track.setAttribute("data-just-dragged", "1");
+        setTimeout(function () { track.removeAttribute("data-just-dragged"); }, 120);
+      }
+    });
+    setActive(0);
+  });
+
+  /* ---------- 全站通用点击放大灯箱（[data-zoom]） ---------- */
+  var zoomImgs = document.querySelectorAll("img[data-zoom]");
+  if (zoomImgs.length) {
+    var box = document.createElement("div");
+    box.className = "lbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML = '<button class="lbox-close" aria-label="关闭">✕</button><img alt=""><div class="lbox-cap"></div>';
+    document.body.appendChild(box);
+    var bImg = box.querySelector("img");
+    var bCap = box.querySelector(".lbox-cap");
+    var bClose = box.querySelector(".lbox-close");
+    var closeBox = function () { box.classList.remove("open"); document.body.style.overflow = ""; };
+
+    zoomImgs.forEach(function (im) {
+      im.addEventListener("click", function () {
+        var rail = im.closest && im.closest(".hrail-track");
+        if (rail && rail.getAttribute("data-just-dragged") === "1") { return; }
+        bImg.src = im.currentSrc || im.src;
+        bImg.alt = im.alt || "";
+        var cap = im.getAttribute("data-zoom-cap") || im.alt || "";
+        bCap.textContent = cap;
+        box.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+    bClose.addEventListener("click", closeBox);
+    box.addEventListener("click", function (e) { if (e.target === box) { closeBox(); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("open")) { closeBox(); } });
+  }
 })();

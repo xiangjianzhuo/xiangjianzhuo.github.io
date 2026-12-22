@@ -6,7 +6,7 @@
 <title>家宅六神 · 轻度塔防游戏美术 — 项建卓作品集</title>
 <meta name="description" content="《家宅六神》轻度塔防游戏美术全案（搜狐畅游 2026 校园美术大赛）：9:16 竖屏实机战斗与 HUD 拆解、六人比例校本与三组对位、六张完整角色设定板及除夕四合院战场场景设定。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239e2b25'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23f2ead9'%3E汉%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=20261222">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222b">
 <style>
 .pair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
 .pair-card{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--cinnabar);padding:18px 20px;border-radius:3px}
@@ -186,15 +186,51 @@
     <div class="dbody" data-reveal>
       <p>
         六位角色全部按统一六格专业设定规范完成：<b>正/侧/背三视图、核心技能动态、四格表情特写、关键道具与材质拆解、标准色板及六人剪影比例对照</b>。
+        支持横向卷轴切换、点击标签直达指定角色，点按设定板可全屏放大查看细节。
       </p>
     </div>
-    <div class="gallery gallery-wide" style="margin-top:28px" data-reveal>
-      <figure class="g-item"><img src="assets/jiazhai/char-01.jpg?v=20261222" alt="角色设定 01 门神·武" loading="lazy"><figcaption class="g-cap">NO.01 门神·武 · 守门 / 前排抗伤</figcaption></figure>
-      <figure class="g-item"><img src="assets/jiazhai/char-02.jpg?v=20261222" alt="角色设定 02 灶王·糖" loading="lazy"><figcaption class="g-cap">NO.02 灶王·糖 · 司灶 / 香火产出与增益</figcaption></figure>
-      <figure class="g-item"><img src="assets/jiazhai/char-03.jpg?v=20261222" alt="角色设定 03 床婆·眠" loading="lazy"><figcaption class="g-cap">NO.03 床婆·眠 · 护眠 / 范围控场与减速</figcaption></figure>
-      <figure class="g-item"><img src="assets/jiazhai/char-04.jpg?v=20261222" alt="角色设定 04 祟·魇" loading="lazy"><figcaption class="g-cap">NO.04 祟·魇 · 暗影纸影群袭单位</figcaption></figure>
-      <figure class="g-item"><img src="assets/jiazhai/char-05.jpg?v=20261222" alt="角色设定 05 年兽·夕" loading="lazy"><figcaption class="g-cap">NO.05 年兽·夕 · 正门破防重装 BOSS</figcaption></figure>
-      <figure class="g-item"><img src="assets/jiazhai/char-06.jpg?v=20261222" alt="角色设定 06 穷鬼·耗" loading="lazy"><figcaption class="g-cap">NO.06 穷鬼·耗 · 专偷香火与供品的消耗单位</figcaption></figure>
+    <div class="hrail-wrap" data-hrail data-reveal>
+      <div class="hrail-head">
+        <div class="hrail-tabs">
+          <button class="hrail-tab on" type="button">01 门神·武</button>
+          <button class="hrail-tab" type="button">02 灶王·糖</button>
+          <button class="hrail-tab" type="button">03 床婆·眠</button>
+          <button class="hrail-tab" type="button">04 祟·魇</button>
+          <button class="hrail-tab" type="button">05 年兽·夕</button>
+          <button class="hrail-tab" type="button">06 穷鬼·耗</button>
+        </div>
+        <div class="hrail-nav">
+          <button class="hrail-btn" type="button" data-hr-prev aria-label="上一张角色设定">‹</button>
+          <span class="hrail-count">1 / 6</span>
+          <button class="hrail-btn" type="button" data-hr-next aria-label="下一张角色设定">›</button>
+        </div>
+      </div>
+      <div class="hrail-track">
+        <figure class="hrail-card">
+          <img src="assets/jiazhai/char-01.jpg?v=20261222" alt="角色设定 01 门神·武" data-zoom data-zoom-cap="NO.01 门神·武 · 守门 / 前排抗伤" loading="lazy">
+          <figcaption><span>NO.01 门神·武 · 守门 / 前排抗伤</span><span class="hrail-zoom-hint">点击放大原图 ↗</span></figcaption>
+        </figure>
+        <figure class="hrail-card">
+          <img src="assets/jiazhai/char-02.jpg?v=20261222" alt="角色设定 02 灶王·糖" data-zoom data-zoom-cap="NO.02 灶王·糖 · 司灶 / 香火产出与增益" loading="lazy">
+          <figcaption><span>NO.02 灶王·糖 · 司灶 / 香火产出与增益</span><span class="hrail-zoom-hint">点击放大原图 ↗</span></figcaption>
+        </figure>
+        <figure class="hrail-card">
+          <img src="assets/jiazhai/char-03.jpg?v=20261222" alt="角色设定 03 床婆·眠" data-zoom data-zoom-cap="NO.03 床婆·眠 · 护眠 / 范围控场与减速" loading="lazy">
+          <figcaption><span>NO.03 床婆·眠 · 护眠 / 范围控场与减速</span><span class="hrail-zoom-hint">点击放大原图 ↗</span></figcaption>
+        </figure>
+        <figure class="hrail-card">
+          <img src="assets/jiazhai/char-04.jpg?v=20261222" alt="角色设定 04 祟·魇" data-zoom data-zoom-cap="NO.04 祟·魇 · 暗影纸影群袭单位" loading="lazy">
+          <figcaption><span>NO.04 祟·魇 · 暗影纸影群袭单位</span><span class="hrail-zoom-hint">点击放大原图 ↗</span></figcaption>
+        </figure>
+        <figure class="hrail-card">
+          <img src="assets/jiazhai/char-05.jpg?v=20261222" alt="角色设定 05 年兽·夕" data-zoom data-zoom-cap="NO.05 年兽·夕 · 正门破防重装 BOSS" loading="lazy">
+          <figcaption><span>NO.05 年兽·夕 · 正门破防重装 BOSS</span><span class="hrail-zoom-hint">点击放大原图 ↗</span></figcaption>
+        </figure>
+        <figure class="hrail-card">
+          <img src="assets/jiazhai/char-06.jpg?v=20261222" alt="角色设定 06 穷鬼·耗" data-zoom data-zoom-cap="NO.06 穷鬼·耗 · 专偷香火与供品的消耗单位" loading="lazy">
+          <figcaption><span>NO.06 穷鬼·耗 · 专偷香火与供品的消耗单位</span><span class="hrail-zoom-hint">点击放大原图 ↗</span></figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -216,7 +252,7 @@
     </div>
     <div class="tall-show" data-reveal>
       <figure>
-        <img src="assets/jiazhai/scene.jpg?v=20261222" alt="除夕四合院战场场景设定板：空间平面、三波光影、六件地标拆分与七色色板" loading="lazy">
+        <img src="assets/jiazhai/scene.jpg?v=20261222" alt="除夕四合院战场场景设定板：空间平面、三波光影、六件地标拆分与七色色板" data-zoom data-zoom-cap="除夕四合院 · 战场场景设定板" loading="lazy">
         <figcaption>除夕四合院 · 战场场景设定板（空间动线 / 三波守岁光影 / 核心交互建筑拆分 / 材质与七色规范）</figcaption>
       </figure>
     </div>
@@ -268,6 +304,6 @@
 </footer>
 
 <button class="back-top" aria-label="返回顶部">↑</button>
-<script src="assets/js/main.js?v=20261222"></script>
+<script src="assets/js/main.js?v=20261222b"></script>
 </body>
 </html>

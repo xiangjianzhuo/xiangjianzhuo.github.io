@@ -6,7 +6,7 @@
 <title>山海纪 · 山海经 TRPG 桌游 — 项建卓作品集</title>
 <meta name="description" content="山海纪 — 山海经神话母题的桌面角色扮演游戏（本科毕业设计）：世界观构建、玩法规则设计、十六张神兽卡面，皮影造型 × 动态粒子，西安美术馆展出。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239e2b25'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23f2ead9'%3E汉%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=20261222">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222b">
 </head>
 <body data-page="shanhaiji">
 
@@ -187,13 +187,40 @@
       <span class="k-en">World</span>
     </div>
     <div class="dbody" data-reveal>
-      <p>世界以「长卷」形式展开，玩家在其中穿行流沙、大荒与平原三处地域，逐步遭遇十六位神兽与神人。</p>
+      <p>世界以「长卷」形式展开（原卷 20736 × 2160，9.6:1 画幅），玩家在其中穿行流沙、大荒与平原三处地域，逐步遭遇十六位神兽与神人。</p>
     </div>
   </div>
-  <div class="bleed" data-reveal>
-    <img src="assets/shanhaiji-scroll.jpg" alt="山海纪 世界观长卷" loading="lazy">
+  <div class="scroll-stage" data-scroll-stage data-reveal>
+    <div class="scroll-bar">
+      <div class="scroll-tip">长卷展阅 · 按住拖拽、滚轮横移或点击底部缩略图定位</div>
+      <div class="scroll-ctrls">
+        <button class="sc-btn" type="button" data-sc-left>← 左移</button>
+        <button class="sc-btn" type="button" data-sc-play>自动展卷</button>
+        <button class="sc-btn" type="button" data-sc-right>右移 →</button>
+        <button class="sc-btn" type="button" data-sc-reset>回到起点</button>
+      </div>
+    </div>
+    <div class="scroll-frame">
+      <div class="scroll-rod" aria-hidden="true"></div>
+      <div class="scroll-viewport" tabindex="0" aria-label="山海纪世界观超高清横版长卷">
+        <div class="scroll-track">
+          <img src="assets/shanhaiji/scroll-1.jpg?v=20261222b" alt="山海纪世界观长卷 第一段" loading="lazy">
+          <img src="assets/shanhaiji/scroll-2.jpg?v=20261222b" alt="山海纪世界观长卷 第二段" loading="lazy">
+          <img src="assets/shanhaiji/scroll-3.jpg?v=20261222b" alt="山海纪世界观长卷 第三段" loading="lazy">
+          <img src="assets/shanhaiji/scroll-4.jpg?v=20261222b" alt="山海纪世界观长卷 第四段" loading="lazy">
+        </div>
+      </div>
+      <div class="scroll-rod" aria-hidden="true"></div>
+    </div>
+    <div class="scroll-miniwrap">
+      <div class="scroll-minimap" title="点击或拖动跳转至长卷对应位置">
+        <img src="assets/shanhaiji/scroll-thumb.jpg?v=20261222b" alt="全卷缩略导航条">
+        <div class="scroll-lens"></div>
+      </div>
+      <span class="scroll-pct">0%</span>
+    </div>
   </div>
-  <div class="bleed-cap">世界观长卷 · 地域与叙事线索的总体铺陈</div>
+  <div class="bleed-cap">世界观长卷（9.6:1 超高清展卷）· 从山川云气到十六神兽的连续叙事铺陈</div>
   <div class="container" style="margin-top:44px">
     <div class="gallery gallery-third" data-reveal>
       <figure class="g-item">
@@ -294,6 +321,6 @@
 </footer>
 
 <button class="back-top" aria-label="返回顶部">↑</button>
-<script src="assets/js/main.js?v=20261222"></script>
+<script src="assets/js/main.js?v=20261222b"></script>
 </body>
 </html>
